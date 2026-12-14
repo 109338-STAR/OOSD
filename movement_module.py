@@ -36,8 +36,24 @@ class MovementModule(WellnessModule):
 
             self.setScore(saved.get("score", 0.0))
 
-    #  Display Movement Menu
+    # Save Movement Data
+    def saveModuleData(self) -> None:
+
+        payload = {
+            "activityRecords": self.__activityRecords,
+            "dailySteps": self.__dailySteps,
+            "activeMinutes": self.__activeMinutes,
+            "breaksCompleted": self.__breaksCompleted,
+            "vitalityPoints": self.__vitalityPoints,
+            "breakCompliance": self.__breakCompliance,
+            "score": self.getScore()
+        }
+
+        self._dataManager.saveData(self._moduleName, payload)
+
+    # Display Movement Menu
     def displayMenu(self):
+
         print("\n================================")
         print("       RISE & ACTIVE")
         print("       MOVEMENT MODULE")
@@ -51,9 +67,9 @@ class MovementModule(WellnessModule):
         print("7. Exit")
         print("================================")
 
-  
     # Add Activity
     def addActivity(self, activityType: str, durationMins: int):
+
         if not activityType.strip():
             print("Activity type cannot be empty.")
             return
@@ -67,11 +83,14 @@ class MovementModule(WellnessModule):
             "durationMins": durationMins,
             "date": datetime.now().strftime("%Y-%m-%d")
         }
+
         self.__activityRecords.append(activity)
+
+        self.saveModuleData()
 
         print("Activity added successfully!")
 
- # Modify Activity
+    # Modify Activity
     def modifyActivity(self, index: int, newType: str, newDurationMins: int):
 
         if index < 0 or index >= len(self.__activityRecords):
@@ -89,6 +108,8 @@ class MovementModule(WellnessModule):
         self.__activityRecords[index]["activityType"] = newType
         self.__activityRecords[index]["durationMins"] = newDurationMins
 
+        self.saveModuleData()
+
         print("Activity updated successfully!")
 
     # Delete Activity
@@ -100,9 +121,9 @@ class MovementModule(WellnessModule):
 
         deletedActivity = self.__activityRecords.pop(index)
 
+        self.saveModuleData()
+
         print(f"{deletedActivity['activityType']} deleted successfully!")
-
-
 
     # Generate Movement Break
     def generateMovementBreak(self, durationMins: int):
@@ -120,12 +141,11 @@ class MovementModule(WellnessModule):
         ]
 
         print(f"\nYour {durationMins}-minute movement break:")
-        
+
         for activity in activities:
             print("- " + activity)
 
         print("\nTake a short break and stay active!")
-
 
     # Recommend Workout
     def recommendWorkout(self, sleepScore: float, foodScore: float, equipment=None):
@@ -149,7 +169,6 @@ class MovementModule(WellnessModule):
             print("20-minute moderate-intensity walk")
             print("Maintain a comfortable pace.")
 
-  
     # Log Movement
     def logMovement(self, steps: int, activeMinutes: int):
 
@@ -160,27 +179,26 @@ class MovementModule(WellnessModule):
         self.__dailySteps += steps
         self.__activeMinutes += activeMinutes
 
+        self.saveModuleData()
+
         print("\nMovement logged successfully!")
         print(f"Total daily steps: {self.__dailySteps}")
         print(f"Total active minutes: {self.__activeMinutes}")
-
 
     # Update Break Compliance
     def updateBreakCompliance(self):
 
         totalBreaks = 5
 
-        if totalBreaks == 0:
-            self.__breakCompliance = 0.0
-        else:
-            self.__breakCompliance = (
-                self.__breaksCompleted / totalBreaks
-            ) * 100
+        self.__breakCompliance = (
+            min(self.__breaksCompleted, totalBreaks) / totalBreaks
+        ) * 100
+
+        self.saveModuleData()
 
         print("\nBreak Compliance Updated!")
         print(f"Breaks completed: {self.__breaksCompleted}/{totalBreaks}")
         print(f"Break compliance: {self.__breakCompliance:.2f}%")
-
 
     # Award Vitality Points
     def awardVitalityPoints(self):
@@ -195,10 +213,11 @@ class MovementModule(WellnessModule):
 
         self.__vitalityPoints += pointsEarned
 
+        self.saveModuleData()
+
         print("\nVitality Points Awarded!")
         print(f"Points earned: {pointsEarned}")
         print(f"Total Vitality Points: {self.__vitalityPoints}")
-
 
     # Calculate Movement Score
     def calculateScore(self):
@@ -212,7 +231,6 @@ class MovementModule(WellnessModule):
         self.setScore(totalScore)
 
         return totalScore
-
 
     # Generate Movement Recommendation
     def generateRecommendation(self):
@@ -240,5 +258,7 @@ class MovementModule(WellnessModule):
 
         print("\nMovement Recommendation:")
         print(recommendation)
+
+        self.saveModuleData()
 
         return recommendation
