@@ -8,5 +8,27 @@ dataManager = DataManager()
 # Create MovementModule
 movement = MovementModule(dataManager)
 
-# Test adding an activity
-movement.addActivity("Walking", 15)
+# Retrieve Movement data
+movementData = dataManager.getModuleData(
+    "module3_movement"
+)
+
+# Display collaborative output
+print("\n===== YOUTHVITAL COLLABORATIVE OUTPUT =====")
+
+print(
+    "Active Minutes:",
+    movementData.get("activeMinutes", 0)
+)
+
+print(
+    "Vitality Points:",
+    movementData.get("vitalityPoints", 0)
+)
+
+print(
+    "Movement Score:",
+    movementData.get("score", 0)
+)
+
+print("==========================================")
