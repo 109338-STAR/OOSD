@@ -1,3 +1,8 @@
+'''
+***************
+Class SleepModule Implemented by Loweena Anak Atoi (110644) 
+***************
+'''
 from datetime import datetime, timedelta
 from typing import Optional
 import random
