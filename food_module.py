@@ -1,3 +1,8 @@
+'''
+***************
+Class FoodModule Implemented by Chin Yi Zhong (109338) 
+***************
+'''
 from datetime import datetime
 from typing import Optional
 from wellness_module import WellnessModule

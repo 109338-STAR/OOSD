@@ -1,3 +1,8 @@
+'''
+***************
+Class WellnessModule Implemented by Chin Yi Zhong (109338) 
+***************
+'''
 from abc import ABC, abstractmethod
 from datetime import datetime
 from data_manager import DataManager

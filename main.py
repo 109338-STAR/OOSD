@@ -1,3 +1,8 @@
+'''
+***************
+Class Dashboard Implemented by Chin Yi Zhong (109338) 
+***************
+'''
 import json
 import os
 from data_manager import DataManager

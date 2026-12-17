@@ -1,3 +1,8 @@
+'''
+***************
+Class DataManager Implemented by Chin Yi Zhong (109338) 
+***************
+'''
 import json
 import os
 import shutil
