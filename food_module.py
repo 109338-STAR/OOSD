@@ -259,10 +259,3 @@ class FoodModule(WellnessModule):
         print("\n[Logged Meal Records]:")
         for idx, m in enumerate(self.__mealRecords):
             print(f"  [{idx}] {m['name']} - {m['category']} (Logged at {m['time']})")
-
-
-# Example usage of the FoodModule
-if __name__ == "__main__":
-    dm = DataManager()
-    food_mod = FoodModule(dm)
-    food_mod.displayMenu()
