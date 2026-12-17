@@ -46,7 +46,7 @@ class SleepModule(WellnessModule):
         self.calculateSleepDebt()
         self.calculateScore()
 
-    def setTargetBedtime(self, bedtime: str) -> None:
+    def setTargetBedTime(self, bedtime: str) -> None:
         '''Set the user's target bedtime'''
 
         try:
@@ -361,7 +361,7 @@ class SleepModule(WellnessModule):
 
             "sleepRecords": self.__sleepRecords,
 
-            "targetBedtime": self.__targetBedtime,
+            "targetBedTime": self.__targetBedTime,
 
             "targetSleepHours": self.__targetSleepHours,
 
@@ -408,13 +408,13 @@ class SleepModule(WellnessModule):
             print("=" * 45)
 
             print("Sleep Score:", self.getScore(), "/ 100")
-            print("Target Bedtime:", self.__targetBedtime)
+            print("Target Bedtime:", self.__targetBedTime)
             print("Sleep Quality:", self.__sleepQuality, "/ 5")
             print("Sleep Debt:", self.__sevenDaySleepDebtHours, "hours")
 
             print("-" * 45)
 
-            print("1. Set Target Bedtime")
+            print("1. Set Target BedTime")
             print("2. Set Target Sleep Hours")
             print("3. Set Screen-Free Buffer")
             print("4. Add Sleep Record")
