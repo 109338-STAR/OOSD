@@ -261,11 +261,11 @@ class SleepModule(WellnessModule):
 
             targetBedtime = datetime.combine(screenTime.date(), bedtimeTime)
 
-            if targetBedtime <= screenTime:
+            if targetBedTime <= screenTime:
 
-                targetBedtime += timedelta(days=1)
+                targetBedTime += timedelta(days=1)
 
-            screenFreeStart = targetBedtime - timedelta(minutes=self.__screenFreeBufferMinutes)
+            screenFreeStart = targetBedTime - timedelta(minutes=self.__screenFreeBufferMinutes)
 
             self.__screenFreeCompliance = (screenTime <= screenFreeStart)
 
@@ -436,7 +436,7 @@ class SleepModule(WellnessModule):
 
                     bedtime = input("Enter target bedtime (HH:MM): ")
 
-                    self.setTargetBedtime(bedtime)
+                    self.setTargetBedTime(bedtime)
 
                 elif choice == "2":
 
