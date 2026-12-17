@@ -177,13 +177,13 @@ class FoodModule(WellnessModule):
             print(f" Water Intake       : {self.__waterIntakeMl} ml")
             print(f" Energy Crash Alert : {self.__energyCrashAlert}")
             print("-" * 54)
-            print(" 1. addMeal              - Log a meal")
-            print(" 2. modifyMeal           - Modify a logged meal")
-            print(" 3. deleteMeal           - Delete a logged meal")
-            print(" 4. logWaterIntake       - Log water intake (ml)")
-            print(" 5. recommendMeal        - Get meal recommendation")
+            print(" 1. addMeal                - Log a meal")
+            print(" 2. modifyMeal             - Modify a logged meal")
+            print(" 3. deleteMeal             - Delete a logged meal")
+            print(" 4. logWaterIntake         - Log water intake (ml)")
+            print(" 5. recommendMeal          - Get meal recommendation")
             print(" 6. generateRecommendation - View overall nutrition advice")
-            print(" 7. View Meal Records    - List all logged meals")
+            print(" 7. View Meal Records      - List all logged meals")
             print(" 0. Back to Dashboard")
             print("=" * 54)
 
@@ -229,9 +229,9 @@ class FoodModule(WellnessModule):
                     use_budget = input("Filter by budget (RM)? (y/n): ").strip().lower()
                     if use_budget == "y":
                         b = float(input("Enter max budget in RM (e.g., 8.0): ").strip())
-                        print(self.recommendMeal(prep, b))  # 调用 2 参数重载
+                        print(self.recommendMeal(prep, b))  
                     else:
-                        print(self.recommendMeal(prep))     # 调用 1 参数重载
+                        print(self.recommendMeal(prep))     
                 except ValueError:
                     print("[Error] Please enter valid numeric values.")
 
