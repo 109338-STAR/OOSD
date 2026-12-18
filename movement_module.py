@@ -1,4 +1,8 @@
-
+'''
+***************
+Class MovementModule Implemented by Kasyful Azhim Bin Manja (110452)
+***************
+'''
 from datetime import datetime
 from wellness_module import WellnessModule
 from data_manager import DataManager

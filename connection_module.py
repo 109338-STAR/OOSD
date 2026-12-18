@@ -1,5 +1,9 @@
+'''
+***************
+Class ConnectionModule Implemented by Sabrina Sara binti Danial Tony (108501)
+***************
+'''
 from datetime import date
-
 from data_manager import DataManager
 from wellness_module import WellnessModule
 
